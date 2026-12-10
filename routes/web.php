@@ -46,3 +46,39 @@ Route::get('/nivel1/articulos/filtro/{valor}', function ($valor) {
         'mediaCampoNumerico' => $mediaCampNumeric
     ]);
  });
+
+ /* Ejercicio 4 - Modificaciones */
+
+ /* a) Insertar un nuevo registro */
+ Route::get('/nivel1/articulos/insertar', function () {
+    DB::insert('INSERT INTO articulos (nombre, marca, categoria, precio, stock, created_at, updated_at) 
+                VALUES (:nombre, :marca, :categoria, :precio, :stock, :created_at, :updated_at)', 
+                [
+                    'nombre' => 'Goma de Borrar',
+                    'marca' => 'Milan',
+                    'categoria' => 'Borradores',
+                    'precio' => 1.50,
+                    'stock' => 100,
+                    'created_at' => now(),
+                    'updated_at' => now()
+                ]);
+    return response()->json(['message' => 'Articulo introducido con exito.']);
+ });
+
+ /* b) Modificar el campo numérico de un registro */
+ Route::get('/nivel1/articulos/actualizar/{id}/{precio}', function ($id, $precio) {
+    DB::update('UPDATE articulos SET precio = :precio, updated_at = :updated_at WHERE id = :id',
+        [
+            'precio' => $precio,
+            'updated_at' => now(),
+            'id' => $id
+        ]
+    );
+    return response()->json(['message' => 'Precio actualizado con exito.']);
+ });
+
+ /* c) Eliminar un registro por su ID */
+ Route::get('/nivel1/articulos/eliminar/{id}', function ($id) {
+    DB::delete('DELETE FROM articulos WHERE id = ?', [$id]);
+    return response()->json(['message' => 'Articulo eliminado con exito.']);
+ });
