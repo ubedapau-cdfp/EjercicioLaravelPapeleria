@@ -6,7 +6,7 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-/* Parte 2: Nivel 1
+/* Parte 2: Nivel 1 -  SQL directo (DB::select) */
 
 /* Ejercicio 2 - Consultas básicas */
 /* a) Devolver todos los registros */
@@ -81,4 +81,33 @@ Route::get('/nivel1/articulos/filtro/{valor}', function ($valor) {
  Route::get('/nivel1/articulos/eliminar/{id}', function ($id) {
     DB::delete('DELETE FROM articulos WHERE id = ?', [$id]);
     return response()->json(['message' => 'Articulo eliminado con exito.']);
+ });
+
+ /* Parte 3: Nivel 2 - Query Builder (DB::table) */
+
+ /* Ejercicio 5 - Reescribir con Query Builder */
+ /* a) */
+ Route::get('/nivel2/articulos', function () {
+    $articulos = DB::table('articulos')->get();
+    return response()->json($articulos);
+ });
+
+ /* b) */
+ Route::get('/nivel2/articulos/{id}', function ($id) {
+    $producto = DB::table('articulos')
+    ->where('id', $id)
+    ->get();
+
+    if ($producto->isEmpty()) {
+        return response()->json(['message' => 'Producto no encontrado'], 404);
+    }  
+    return response()->json($producto);
+ })->whereNumber('id');
+
+ /* c) */
+ Route::get('/nivel2/articulos/filtro/{valor}', function ($valor) {
+    $productos = DB::table('articulos')
+    ->where('categoria', 'like', "%$valor%")
+    ->get();
+    return response()->json($productos);
  });
