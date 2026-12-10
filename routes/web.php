@@ -136,3 +136,37 @@ Route::get('/nivel2/articulos/buscar/{texto}', function ($texto) {
     ->get();
     return response()->json($productos);
 });
+
+/* Ejercicio 7 - Modificaciones con Query Builder */
+/* a) Usar DB::table()->insert([...]) */
+Route::get('/nivel2/articulos/insertar', function () {
+    DB::Table('articulos')->insert([
+        'nombre' => 'Goma de Borrar',
+        'marca' => 'Milan',
+        'categoria' => 'Borradores',
+        'precio' => 1.50,
+        'stock' => 100,
+        'created_at' => now(),
+        'updated_at' => now()
+    ]);
+    return response()->json(['message' => 'Articulo introducido con exito.']);
+});
+
+/* b) Usa ->where()->update([...]) */
+Route::get('/nivel2/articulos/actualizar/{id}/{valor}', function ($id, $valor) {
+    DB::table('articulos')
+    ->where('id', $id)
+    ->update([
+        'precio'=>$valor,
+        'updated_at'=>now()
+    ]);
+    return response()->json(['message' => 'Precio actualizado con exito.']);
+});
+
+/* c) Usa ->where()->delete() */
+Route::get('/nivel2/articulos/eliminar/{id}', function ($id) {
+    DB::table('articulos')
+    ->where('id', $id)
+    ->delete();
+    return response()->json(['message' => 'Articulo eliminado con exito.']);
+});
