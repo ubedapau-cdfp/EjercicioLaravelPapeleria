@@ -17,24 +17,24 @@ Route::get('/nivel1/articulos', function () {
 
 /* b) Devolver un registro por su ID */
 Route::get('/nivel1/articulos/{id}', function ($id) {
-    $producto = DB::select('SELECT * FROM articulos WHERE id = ?', [$id]);
-    if (empty($producto)) {
-        return response()->json(['message' => 'Producto no encontrado'], 404);
+    $articulos = DB::select('SELECT * FROM articulos WHERE id = ?', [$id]);
+    if (empty($articulos)) {
+        return response()->json(['message' => 'Artículo no encontrado'], 404);
     }
-    return response()->json($producto[0]);
+    return response()->json($articulos[0]);
 })->whereNumber('id');
 
 /* c) Filtrar por categoría */
 Route::get('/nivel1/articulos/filtro/{valor}', function ($valor) {
-    $productos = DB::select('SELECT * FROM articulos WHERE categoria LIKE ?', ["%$valor%"]);
-    return response()->json($productos);
+    $articulos = DB::select('SELECT * FROM articulos WHERE categoria LIKE ?', ["%$valor%"]);
+    return response()->json($articulos);
 });
 
 /* Ejercicio 3 - Consultas con filtros */
  /* a) Registros con precio menor o igual el indicado, ordenados por ascendente */
  Route::get('/nivel1/articulos/baratos/{precio}', function ($precio) {
-    $productos = DB::select('SELECT * FROM articulos WHERE precio <=? ORDER BY precio ASC', [$precio]);
-    return response()->json($productos);
+    $articulos = DB::select('SELECT * FROM articulos WHERE precio <=? ORDER BY precio ASC', [$precio]);
+    return response()->json($articulos);
  });
 
  /* b) Devuelve un JSON con: total de registros y media del campo numérico principal */
@@ -86,30 +86,31 @@ Route::get('/nivel1/articulos/filtro/{valor}', function ($valor) {
  /* Parte 3: Nivel 2 - Query Builder (DB::table) */
 
  /* Ejercicio 5 - Reescribir con Query Builder */
- /* a) */
+ /* a) DB::table('tu_tabla')->get() */
  Route::get('/nivel2/articulos', function () {
-    $articulos = DB::table('articulos')->get();
+    $articulos = DB::table('articulos')
+    ->get();
     return response()->json($articulos);
  });
 
- /* b) */
+ /* b) Usar ->where()->first() */
  Route::get('/nivel2/articulos/{id}', function ($id) {
-    $producto = DB::table('articulos')
+    $articulos = DB::table('articulos')
     ->where('id', $id)
-    ->get();
+    ->first();
 
-    if ($producto->isEmpty()) {
-        return response()->json(['message' => 'Producto no encontrado'], 404);
-    }  
-    return response()->json($producto);
+    if (!$articulos) {
+        return response()->json(['message' => 'Artículo no encontrado'], 404);
+    }
+    return response()->json($articulos);
  })->whereNumber('id');
 
- /* c) */
+ /* c) Usar ->where()->get() */
  Route::get('/nivel2/articulos/filtro/{valor}', function ($valor) {
-    $productos = DB::table('articulos')
+    $articulos = DB::table('articulos')
     ->where('categoria', 'like', "%$valor%")
     ->get();
-    return response()->json($productos);
+    return response()->json($articulos);
  });
 
  /* Ejercicio 6 - Consultas avanzadas con Query Builder */
@@ -130,11 +131,11 @@ Route::get('/nivel2/articulos/stats', function () {
 
 /* b) Busca registros con LIKE */
 Route::get('/nivel2/articulos/buscar/{texto}', function ($texto) {
-    $productos = DB::table('articulos')
+    $articulos = DB::table('articulos')
     ->where('nombre', 'like', "%$texto%")
     ->orwhere('marca', 'like', "%$texto%")
     ->get();
-    return response()->json($productos);
+    return response()->json($articulos);
 });
 
 /* Ejercicio 7 - Modificaciones con Query Builder */
@@ -168,5 +169,75 @@ Route::get('/nivel2/articulos/eliminar/{id}', function ($id) {
     DB::table('articulos')
     ->where('id', $id)
     ->delete();
+    return response()->json(['message' => 'Articulo eliminado con exito.']);
+});
+
+/* Parte 4: Nivel 3 - Eloquent ORM */
+/* Ejercicio 9 - Rutas con Eloquent */
+use App\Models\Articulo;
+
+/* a) TuModelo::all() */
+Route::get('/nivel3/articulos', function() {
+    $articulos = Articulo::all();
+    return response()->json($articulos);
+});
+
+/* b) TuModelo::find($id) y TuModelo::findOrFail($id) */
+/* Uso 1: TuModelo::find($id)
+Route::get('/nivel3/articulos/{id}', function ($id) {
+    $articulos = Articulo::find($id);
+    if (!$articulos) {
+        return response()->json(['message' => 'Artículo no encontrado'], 404);
+    }
+    return response()->json($articulos);
+})->whereNumber('id'); 
+*/
+
+/* Uso 2: TuModelo::findOrFail($id)*/
+Route::get('/nivel3/articulos/{id}', function ($id){
+   $articulos = Articulo::findOrFail($id);
+   return response()->json($articulos); 
+})->whereNumber('id');
+
+/* c) TuModelo::where(...)->get() */
+Route::get('/nivel3/articulos/filtro/{valor}', function ($valor) {
+    $articulos = Articulo::where('categoria', 'like', "%$valor%")
+    ->get();
+    return response()->json($articulos);
+});
+
+/* d) TuModelo::create([...]) */
+Route::get('/nivel3/articulos/insertar', function () {
+    $articulos = Articulo::create([
+        'nombre' => 'Goma de Borrar',
+        'marca' => 'Milan',
+        'categoria' => 'Borradores',
+        'precio' => 1.50,
+        'stock' => 100,
+        'created_at' => now(),
+        'updated_at' => now()
+    ]);
+    return response()->json(['message' => 'Articulo introducido con exito.']);
+});
+
+/* e) Buscar con find(), modificar atributos, ->save() */
+Route::get('/nivel3/articulos/actualizar/{id}', function ($id) {
+    $articulos = Articulo::find($id);
+    if (!$articulos) {
+        return response()->json(['message' => 'Articulo no encontrado'], 404);
+    }
+    $articulos->precio = 12.00;
+    $articulos->updated_at = now();
+    $articulos->save();
+    return response()->json(['message' => 'Precio actualizado con exito.']);
+});
+
+/* f) Buscar con find() y ->delete() */
+Route::get('/nivel3/articulos/eliminar/{id}', function ($id) {
+    $articulos = Articulo::find($id);
+    if (!$articulos) {
+        return response()->json(['message' => 'Articulo no encontrado'], 404);
+    }
+    $articulos->delete();
     return response()->json(['message' => 'Articulo eliminado con exito.']);
 });
