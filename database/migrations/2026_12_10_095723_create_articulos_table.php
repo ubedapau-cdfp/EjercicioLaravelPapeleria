@@ -24,11 +24,11 @@ return new class extends Migration
 
         DB::table('articulos')->insert([
             ['nombre' => 'Cuaderno', 'marca' => 'Norma', 'categoria' => 'Cuadernos', 'precio' => 5.99, 'stock' => 100, 'created_at' => now(), 'updated_at' => now()],
-            ['nombre' => 'Lápiz', 'marca' => 'Faber-Castell', 'categoria' => 'Lápices', 'precio' => 0.99, 'stock' => 200, 'created_at' => now(), 'updated_at' => now()],
-            ['nombre' => 'Bolígrafo', 'marca' => 'Bic', 'categoria' => 'Bolígrafos', 'precio' => 1.49, 'stock' => 150, 'created_at' => now(), 'updated_at' => now()],
+            ['nombre' => 'Lapiz', 'marca' => 'Faber-Castell', 'categoria' => 'Lapices', 'precio' => 0.99, 'stock' => 200, 'created_at' => now(), 'updated_at' => now()],
+            ['nombre' => 'Boligrafo', 'marca' => 'Bic', 'categoria' => 'Boligrafos', 'precio' => 1.49, 'stock' => 150, 'created_at' => now(), 'updated_at' => now()],
             ['nombre' => 'Resaltador', 'marca' => 'Stabilo', 'categoria' => 'Resaltadores', 'precio' => 2.99, 'stock' => 80, 'created_at' => now(), 'updated_at' => now()],
             ['nombre' => 'Carpeta', 'marca' => 'Esselte', 'categoria' => 'Carpetas', 'precio' => 3.49, 'stock' => 60, 'created_at' => now(), 'updated_at' => now()],
-            ['nombre' => 'Tip-Ex', 'marca' => 'Tipp-Ex', 'categoria' => 'Correctores', 'precio' => 3.49, 'stock' => 40, 'created_at' => now(), 'updated_at' => now()],
+            ['nombre' => 'Tip-Ex', 'marca' => 'Tipp-Ex', 'categoria' => 'Correctores', 'precio' => 4.49, 'stock' => 40, 'created_at' => now(), 'updated_at' => now()],
         ]);
     }
 
