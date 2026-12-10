@@ -111,3 +111,28 @@ Route::get('/nivel1/articulos/filtro/{valor}', function ($valor) {
     ->get();
     return response()->json($productos);
  });
+
+ /* Ejercicio 6 - Consultas avanzadas con Query Builder */
+ /* a) Devuelve JSON con: count, avg, max, min */
+Route::get('/nivel2/articulos/stats', function () {
+    $totalReg = DB::table('articulos')->count();
+    $mediaCampNumeric = DB::table('articulos')->avg('precio');
+    $maxCampNumeric = DB::table('articulos')->max('precio');
+    $minCampNumeric = DB::table('articulos')->min('precio');
+
+    return response()->json([
+        'totalRegistros' => $totalReg,
+        'mediaCampoNumerico' => round($mediaCampNumeric, 2),
+        'maxCampoNumerico' => $maxCampNumeric,
+        'minCampoNumerico' => $minCampNumeric
+    ]);
+});
+
+/* b) Busca registros con LIKE */
+Route::get('/nivel2/articulos/buscar/{texto}', function ($texto) {
+    $productos = DB::table('articulos')
+    ->where('nombre', 'like', "%$texto%")
+    ->orwhere('marca', 'like', "%$texto%")
+    ->get();
+    return response()->json($productos);
+});
