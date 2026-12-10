@@ -6,8 +6,9 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-/* Parte 2: Nivel 1 | Ejercicio 2 */
+/* Parte 2: Nivel 1
 
+/* Ejercicio 2 */
 /* a) Devolver todos los registros */
 Route::get('/nivel1/articulos', function () {
     $articulos = DB::Select('SELECT * FROM articulos');
