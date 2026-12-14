@@ -1,6 +1,6 @@
 #  Ejercicio: Papelería — Acceso a Datos en Laravel 12
 
-Ejercicio de prácticas de acceso y manipulación de datos en **Laravel 12** utilizando MySQL e implementando un CRUD completo sobre la tabla `papeleria` mediante tres enfoques distintos: **SQL directo**, **Query Builder** y **Eloquent ORM**.
+Ejercicio de prácticas de acceso y manipulación de datos en **Laravel 12** utilizando MySQL e implementando un CRUD completo sobre la tabla `articulos` mediante tres enfoques distintos: **SQL directo**, **Query Builder** y **Eloquent ORM**.
 
 ## Índice
 * [Base de datos](#estructura-de-la-base-de-datos)
