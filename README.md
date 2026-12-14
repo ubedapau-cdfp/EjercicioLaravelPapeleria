@@ -1,59 +1,59 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+#  Ejercicio: Papelería — Acceso a Datos en Laravel 12
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Ejercicio de prácticas de acceso y manipulación de datos en **Laravel 12** utilizando MySQL e implementando un CRUD completo sobre la tabla `papeleria` mediante tres enfoques distintos: **SQL directo**, **Query Builder** y **Eloquent ORM**.
 
-## About Laravel
+## Índice
+* [Base de datos](#estructura-de-la-base-de-datos)
+* [Instalación](#instalación-y-puesta-en-marcha)
+* [Tabla comparativa](#comparación-de-los-3-niveles)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Estructura de la Base de Datos
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+* **Tabla:** `articulos`
+* **Modelo:** `App\Models\Articulo`
+* **Campos:** `id`, `nombre`, `marca`, `categoria`, `precio`, `stock`, `created_at`, `updated_at`
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Instalación y puesta en marcha
 
-## Learning Laravel
+1. Clonamos el repositorio e instalamos las dependencias:
+   ```bash
+   git clone https://github.com/ubedapau-cdfp/EjercicioLaravelPapeleria.git
+   cd EjercicioLaravelPapeleria
+   composer install
+   ```
+2. Configuramos el .env con las credenciales de la base de datos (conexión por MySQL) 
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+    En el `.env`, descomenta y ajusta estas líneas:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=papeleria
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+3. Ejecutamos las migraciones, respondiendo 'yes' si te pide crear nueva BD
+   ```bash
+   php artisan migrate
+   ```
+4. Ejecutamos en navegador según tu servidor (Laragon, XAMPP, etc.) y procedemos a probarlo.
+```bash
+php artisan serve
+```
+```bash
+http://localhost:8000/nivel1/articulos
+```
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Comparación de los 3 niveles
 
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Aspecto | Nivel 1 (SQL directo) | Nivel 2 (Query Builder) | Nivel 3 (Eloquent) |
+|---|---|---|---|
+| **¿Cuántas líneas necesitas para listar todos?** | 4 líneas de ruta, de las que 1 es la consulta: `DB::select('SELECT * FROM articulos')`. | 5 líneas de ruta, de las que 2 son la consulta: `DB::table('articulos')` y `->get()`. Si lo escribes en una sola línea, quedan 4. | 4 líneas de ruta, de las que 1 es la consulta: `Articulo::all()`. Además hace falta el modelo `Articulo.php`, que se crea una sola vez y se reutiliza. |
+| **¿Necesitas escribir SQL?** | Sí, la sentencia completa a mano (`SELECT`, `WHERE ... LIKE ?`, `ORDER BY`, `INSERT`, `UPDATE`, `DELETE`). | No. Usas métodos encadenados (`table`, `where`, `get`, `insert`, `update`, `delete`) y Laravel genera el SQL. | No. Métodos del modelo (`all`, `find`, `findOrFail`, `where`, `create`, `save`, `delete`), sin pensar en tablas ni consultas. |
+| **¿Qué devuelve: arrays u objetos?** | Un **array de objetos** `stdClass`. Por eso en `stats` accedes con `$totalReg[0]->total`, y para un solo registro devuelves `$articulos[0]`. | Una **Collection de objetos** `stdClass` con `get()`, y un objeto `stdClass` suelto con `first()`. Los agregados (`count`, `avg`, `max`, `min`) devuelven directamente un valor. | Una **Collection de modelos `Articulo`** con `all()` y `get()`, y un modelo con `find()`, que devuelve `null` si no existe. `findOrFail()` lanza un 404 automático. |
+| **¿Cuál te parece más legible?** | El menos legible: mezcla cadenas SQL con PHP, hay que acordarse de los `?` o `:parámetros` y el `INSERT` es largo. | Bastante legible, porque la cadena `where()->get()` se lee de forma natural, aunque sigue siendo "hablar con la tabla". | El más legible: `Articulo::all()` y `Articulo::create([...])` son cortos y expresivos. En `actualizar` y `eliminar`, buscar el objeto y hacer `->save()` o `->delete()` resulta muy claro. |
+| **¿Cuál usarías en un proyecto real? ¿Por qué?** | Casi nunca. Solo para consultas muy específicas o críticas de rendimiento, y siempre con parámetros para evitar inyección SQL. | En informes, estadísticas o consultas complejas con varias tablas, donde Eloquent resulta pesado. | **Eloquent** como opción por defecto: código corto y fácil de mantener, protección frente a inyección SQL, `findOrFail` para los 404 y base para relaciones entre modelos. |
